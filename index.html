@@ -921,13 +921,14 @@ footer.sec-forest .credit{color:var(--champ);border-color:rgba(247,231,206,.25)}
 .gfb-wc{width:100%;height:auto;display:block;filter:drop-shadow(0 16px 26px rgba(44,52,36,.28))}
 .gfb-box:has(.gfb-wc) svg{display:none}
 
-/* Música: carita de chihuahua (boca abierta mientras suena) */
-.chi{position:absolute;inset:-6px;width:calc(100% + 12px);height:calc(100% + 12px);object-fit:contain;display:none;pointer-events:none}
-#music-btn:has(.chi-c):has(.chi-o){background:none;box-shadow:none}
-#music-btn:has(.chi-c):has(.chi-o) .vinyl-spin,#music-btn:has(.chi-c):has(.chi-o) .vinyl-tonearm{display:none}
-#music-btn:has(.chi-c):has(.chi-o) .chi-c{display:block}
+/* Música: carita de chihuahua (boca abierta mientras suena; si aún no hay la de boca abierta, se mece) */
+.chi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;display:none;pointer-events:none;box-shadow:0 0 0 2px #D4AF37,0 8px 20px rgba(0,0,0,.35)}
+#music-btn:has(.chi-c){background:none;box-shadow:none}
+#music-btn:has(.chi-c) .vinyl-spin,#music-btn:has(.chi-c) .vinyl-tonearm{display:none}
+#music-btn:has(.chi-c) .chi-c{display:block}
 #music-btn.is-playing:has(.chi-o) .chi-c{display:none}
-#music-btn.is-playing:has(.chi-c) .chi-o{display:block;animation:chiSing .9s ease-in-out infinite}
+#music-btn.is-playing .chi-o{display:block;animation:chiSing .9s ease-in-out infinite}
+#music-btn.is-playing:not(:has(.chi-o)) .chi-c{animation:chiSing .9s ease-in-out infinite}
 @keyframes chiSing{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(3deg) translateY(-2px)}}
 
 /* Menú: pestaña lateral derecha que no tapa toda la invitación */
