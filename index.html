@@ -951,6 +951,28 @@ footer.sec-forest .credit{color:var(--champ);border-color:rgba(247,231,206,.25)}
 .gfb-modal .gf-card-num{font-size:clamp(18px,5.3vw,22px)!important;letter-spacing:.02em!important}
 .gfb-modal .gf-card{scrollbar-width:none}.gfb-modal .gf-card::-webkit-scrollbar{display:none}
 
+/* ══════════ RONDA 4 ══════════ */
+.loc-sched{display:flex;align-items:stretch;justify-content:center;gap:10px;margin:18px auto 6px}
+.loc-sched-i{display:flex;flex-direction:column;align-items:center}
+.loc-sched .loc-type{font-size:12px;letter-spacing:.2em}
+.loc-sched .loc-time{font-size:28px;margin:6px 0 0;white-space:nowrap}
+.loc-sched-i{flex:1;min-width:0}
+.loc-sched .loc-type{min-height:2.6em;display:flex;align-items:flex-end;justify-content:center;text-align:center}
+.loc-sched-div{width:1px;align-self:stretch;background:linear-gradient(to bottom,transparent,var(--hair-gold),transparent)}
+#lc1 .btn{display:flex;width:100%;max-width:280px;margin:12px auto 0}
+.croquis-modal{position:fixed;inset:0;z-index:960;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(31,38,26,.6);opacity:0;transition:opacity .35s ease}
+.croquis-modal[hidden]{display:none!important}
+.croquis-modal.on{opacity:1}
+.croquis-box{position:relative;width:100%;max-width:520px;padding:52px 16px 20px;text-align:center;background:var(--card) url('assets/papel.webp') center/cover;border:1px solid var(--hair-gold);border-radius:4px;box-shadow:0 30px 70px rgba(0,0,0,.45);transform:translateY(20px) scale(.95);transition:transform .45s cubic-bezier(.2,.8,.2,1.1)}
+.croquis-modal.on .croquis-box{transform:none}
+.croquis-box img{width:100%;height:auto;border-radius:3px;border:1px solid var(--hair);background:#fff}
+.croquis-t{position:absolute;top:18px;left:0;right:0;font-family:'Playfair Display',serif;font-style:italic;font-weight:600;font-size:21px;color:var(--ink)}
+.croquis-close{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:1px solid var(--hair-gold);background:rgba(251,248,241,.92);color:var(--ink);display:grid;place-items:center;cursor:pointer;z-index:2}
+.croquis-close svg{width:16px;height:16px}
+/* Perrito sin círculo: solo el chihuahua de esmoquin */
+.chi,#music-btn .chi{inset:-10px -8px -4px;width:calc(100% + 16px);height:calc(100% + 14px);object-fit:contain;border-radius:0;box-shadow:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.28))}
+#music-btn:has(.chi-c)::after{display:none}
+
 /* 3 · Tintas (save the date Lekshmy) repintadas a lavado de acuarela bosque */
 .sec-paper{overflow:hidden}
 .ink-bg{position:absolute;inset:-10%;z-index:-2;pointer-events:none;overflow:hidden;
@@ -1109,20 +1131,24 @@ footer.sec-forest .credit{color:var(--champ);border-color:rgba(247,231,206,.25)}
     <div class="title-wrap"><h2 class="sec-title rv">Ubicación</h2></div>
     <div class="loc-card rv" id="lc1">
       <img class="loc-ilu" src="assets/ilu-iglesia.webp" alt="" aria-hidden="true" onerror="this.remove()">
-      <div class="loc-type">Ceremonia religiosa</div>
-      <div class="loc-time">5:00 PM</div>
       <div class="loc-name">Hacienda El Uro</div>
       <p class="loc-addr"><span class="pin" aria-hidden="true"></span>Monterrey, Nuevo León</p>
-      <a class="btn" href="https://www.google.com/maps/place/Hacienda+El+Uro/@25.5356875,-100.2480625,17z/data=!3m1!4b1!4m6!3m5!1s0x8662c77183577155:0xe782baebd302b95d!8m2!3d25.5356875!4d-100.2480625" target="_blank" rel="noopener">Ver ubicación</a>
-    </div>
-    <div class="loc-card rv" id="lc2">
-      <img class="loc-ilu" src="assets/ilu-recepcion.webp" alt="" aria-hidden="true" onerror="this.remove()">
-      <div class="loc-type">Recepción</div>
-      <div class="loc-time">6:30 PM</div>
-      <div class="loc-name">Hacienda El Uro</div>
-      <p class="loc-addr"><span class="pin" aria-hidden="true"></span>Monterrey, Nuevo León</p>
-      <a class="btn" href="https://www.google.com/maps/place/Hacienda+El+Uro/@25.5356875,-100.2480625,17z/data=!3m1!4b1!4m6!3m5!1s0x8662c77183577155:0xe782baebd302b95d!8m2!3d25.5356875!4d-100.2480625" target="_blank" rel="noopener">Ver ubicación</a>
+      <div class="loc-sched">
+        <div class="loc-sched-i"><div class="loc-type">Ceremonia religiosa</div><div class="loc-time">5:00 PM</div></div>
+        <span class="loc-sched-div" aria-hidden="true"></span>
+        <div class="loc-sched-i"><div class="loc-type">Recepción</div><div class="loc-time">6:30 PM</div></div>
+      </div>
+      <a class="btn" href="https://www.google.com/maps/place/Hacienda+El+Uro/@25.535823,-100.248085,17z/data=!3m1!4b1!4m6!3m5!1s0x8662c77183577155:0xe782baebd302b95d!8m2!3d25.535823!4d-100.248085" target="_blank" rel="noopener">Ver ubicación</a>
+      <button class="btn ghost" id="croquisBtn" type="button" aria-haspopup="dialog">Ver croquis</button>
       <a class="btn ghost" id="gcalBtn" href="#" target="_blank" rel="noopener">Agregar al calendario</a>
+    </div>
+    <div class="croquis-modal" id="croquisModal" role="dialog" aria-modal="true" aria-label="Croquis para llegar a Hacienda El Uro" hidden>
+      <div class="croquis-box">
+        <button class="croquis-close" id="croquisClose" type="button" aria-label="Cerrar croquis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+        <p class="croquis-t">Croquis para llegar</p>
+        <img src="assets/croquis.jpg" alt="Croquis: desde H-E-B, tomar lateral antes de la joroba, pasar Priv. Valle del Vergel y Catholic Church; primer quinta a la derecha, portón color oscuro" width="1280" height="1212">
+        <a class="btn" href="https://www.google.com/maps/place/Hacienda+El+Uro/@25.535823,-100.248085,17z/data=!3m1!4b1!4m6!3m5!1s0x8662c77183577155:0xe782baebd302b95d!8m2!3d25.535823!4d-100.248085" target="_blank" rel="noopener">Abrir en Maps</a>
+      </div>
     </div>
   </section>
 
@@ -1675,6 +1701,17 @@ function initSectionFades(){
       d=encodeURIComponent('Ceremonia religiosa: 5:00 PM (llegar media hora antes)\nFiesta: 6:30 PM\nCena: 8:00 PM\nDespedida: 12:00 AM'),
       l=encodeURIComponent('Hacienda El Uro, Monterrey, N.L.');
   var b=document.getElementById('gcalBtn');if(b)b.href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+t+'&dates=20270619T230000Z/20270620T060000Z&details='+d+'&location='+l;
+})();
+
+/* ── CROQUIS ── */
+(function(){
+  var b=document.getElementById('croquisBtn'),m=document.getElementById('croquisModal'),c=document.getElementById('croquisClose');if(!b||!m)return;
+  if(m.parentNode!==document.body)document.body.appendChild(m);
+  function open(){window.dispatchEvent(new Event('ely:interact'));m.hidden=false;document.body.style.overflow='hidden';requestAnimationFrame(function(){requestAnimationFrame(function(){m.classList.add('on')})});c.focus()}
+  function close(){m.classList.remove('on');document.body.style.overflow='';setTimeout(function(){m.hidden=true},350)}
+  b.addEventListener('click',open);c.addEventListener('click',close);
+  m.addEventListener('click',function(e){if(e.target===m)close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)close()});
 })();
 
 /* ── COPIAR ── */
