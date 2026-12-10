@@ -1505,13 +1505,13 @@ var musicEl=document.getElementById('music');
     scr.style.display='none';
     document.querySelector('.wrap').style.visibility='visible';
     launchPage();
-    gsap.to(flash,{opacity:0,duration:.55,ease:'power2.out',onComplete:function(){flash.style.display='none'}});
+    gsap.to(flash,{opacity:0,duration:1.6,ease:'power1.inOut',onComplete:function(){flash.style.display='none'}});
   }
   function toFlash(){
     if(flashed)return;flashed=true;
-    gsap.to(flash,{opacity:1,duration:.22,ease:'power2.in',onComplete:reveal});
+    gsap.to(flash,{opacity:1,duration:1.1,ease:'power1.inOut',onComplete:reveal});
   }
-  vid.addEventListener('timeupdate',function(){ if(vid.duration&&vid.currentTime>=vid.duration-.25) toFlash(); });
+  vid.addEventListener('timeupdate',function(){ if(vid.duration&&vid.currentTime>=vid.duration-1.1) toFlash(); });
   vid.addEventListener('ended',toFlash);
   function open(){
     if(opened)return;opened=true;
