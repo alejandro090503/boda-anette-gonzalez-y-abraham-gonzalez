@@ -973,6 +973,19 @@ footer.sec-forest .credit{color:var(--champ);border-color:rgba(247,231,206,.25)}
 .chi,#music-btn .chi{inset:-10px -8px -4px;width:calc(100% + 16px);height:calc(100% + 14px);object-fit:contain;border-radius:0;box-shadow:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.28))}
 #music-btn:has(.chi-c)::after{display:none}
 
+/* ══════════ RONDA 5 ══════════ */
+/* "Un secreto para ti" + "Cuenta regresiva": un solo bosque continuo, sin raya en la unión */
+#fecha::after,#contador::after{background:rgba(31,38,26,.42)}
+#fecha::before{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 120px,#000 calc(100% - 160px),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 120px,#000 calc(100% - 160px),transparent 100%)}
+#contador::before{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 160px,#000 calc(100% - 120px),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 160px,#000 calc(100% - 120px),transparent 100%)}
+#fecha{padding-bottom:40px}#contador{padding-top:40px}
+#fecha .sf-bot,#contador .sf-top{display:none}
+/* "Solo adultos" sobre el mármol, sección más amplia y sin tanto difuminado */
+#adultos{padding:90px 26px 96px}
+#adultos .kids{border-color:var(--hair-gold)}
+#adultos .kids p{color:var(--ink);font-size:22px;text-shadow:0 0 14px rgba(244,239,228,.95)}
+#adultos .kids-ilu{width:170px;filter:drop-shadow(0 10px 14px rgba(44,52,36,.18))}
+
 /* 3 · Tintas (save the date Lekshmy) repintadas a lavado de acuarela bosque */
 .sec-paper{overflow:hidden}
 .ink-bg{position:absolute;inset:-10%;z-index:-2;pointer-events:none;overflow:hidden;
@@ -1278,7 +1291,8 @@ footer.sec-forest .credit{color:var(--champ);border-color:rgba(247,231,206,.25)}
 
 
   <!-- SOLO ADULTOS -->
-  <section class="sec-forest" id="adultos" data-top="#2c3424" data-bot="#2c3424">
+  <section class="sec-paper" id="adultos" data-top="#f4efe4" data-bot="#f4efe4">
+    <div class="ink-bg ink-oval d2" aria-hidden="true"><i></i></div>
     <div class="kids rv">
       <img class="kids-ilu" src="assets/ilu-adultos.webp" alt="" aria-hidden="true" onerror="this.remove()">
       <svg class="kids-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10h20l-2 18a8 8 0 0 1-16 0z"/><path d="M32 36v16M24 54h16"/><path d="M38 14l6-6M46 16l6-2"/></svg>
